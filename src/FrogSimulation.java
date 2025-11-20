@@ -8,14 +8,31 @@ public class FrogSimulation
         goalDistance = dist;
         maxHops = numHops;
     }
-    private int hopDistance(int a , int b)
+    private int hopDistance()
     {
         int inches;
-        a = -5;
-        b = 16;
+        int a = -5;
+        int b = 16;
         inches = (a + (int) (Math.random() * b));
         return inches;
+    }
+    public boolean simulate()
+    {
+        int currentPosition = 0;
+        for (int i = 0; i < maxHops; i++)
+        {
+            currentPosition += hopDistance();
+            System.out.println(currentPosition);
+            if (currentPosition >= goalDistance)
+            {
+                return true;
+            }
+            if (currentPosition < 0)
+            {
+                return false;
+            }
+        }
+        return false;
 
     }
-
 }
